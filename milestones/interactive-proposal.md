@@ -20,7 +20,7 @@ Potential JS libraries:
 - D3 (https://www.d3indepth.com/geographic/)
 
 ## Mockup
-![alt text](<Screenshot 2026-11-06 at 3.01.59 PM.png>)
+![alt text](<mockup.png>)
 
 
 ## Data Sources
