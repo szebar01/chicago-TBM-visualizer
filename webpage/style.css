@@ -1,0 +1,124 @@
+#map {
+    position: fixed;
+    top: 10%;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1001;
+}
+
+body {
+    background-color: #000000;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;  
+    align-items: right;
+    gap: 20px;
+    color:aliceblue;
+    background-color: #000000; 
+    position: relative;
+    z-index: 1003;
+    /* font-family: 'Courier New', Courier, monospace; */
+}
+
+.hamburger {
+    text-decoration: none;
+    font-size: larger;
+}
+
+#controlPanel {
+    display: none;
+    position: fixed;
+    top: 10%;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    color: white;
+    background: rgb(0, 0, 0);
+    z-index: 1002;
+    padding: 10px;
+    align-items: center;
+}
+
+#controlPanel.active {
+    display: block;
+}
+
+#legend {
+    position: fixed;
+    bottom: 30px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 10px;
+    z-index: 1002;
+    font-size: 12px;
+}
+
+#legend-gradient {
+    width: 200px;
+    height: 12px;
+    background: linear-gradient(to right, rgba(69, 127, 221, 1), rgb(255, 0, 0));
+    margin-bottom: 4px;
+}
+
+#legend-labels {
+    display: flex;
+    justify-content: space-between;
+}
+
+#vehicleTypeSelection p {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+}
+
+#vehicleTypeRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#vehicleTypeRow select {
+    flex: 1;
+}
+
+button.submit {
+    white-space: nowrap;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+
+#yearSelection {
+    margin-top: 15px;
+}
+
+#yearSelection label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+#yearSelection input[type="range"] {
+    width: 100%;
+    accent-color: white;
+    cursor: pointer;
+}
+
+#deltaToggleContainer {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#deltaToggleContainer label {
+    cursor: pointer;
+}
+
+.slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 2px;
+}
+
