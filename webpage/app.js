@@ -725,7 +725,7 @@ const map = new maplibregl.Map({
 map.on('load', async () => {
 
     // Top of the raw color scale (needed before road layers are colored)
-    scaleMaxPerLane = (await fetch('../data/scale_max.json').then(r => r.json())).vadt_per_lane_max
+    scaleMaxPerLane = (await fetch('data/scale_max.json').then(r => r.json())).vadt_per_lane_max
 
     // Remove default map labels
     map.getStyle().layers
@@ -902,7 +902,7 @@ map.on('load', async () => {
 
     // Step 2: Community area outlines and totals are small, so load them first (in the background)
     // so the outlines, labels, dropdown and zoom-to work before the road data finishes
-    fetch('../data/chicago_community_areas.geojson')
+    fetch('data/chicago_community_areas.geojson')
         .then(r => r.json())
         .then(data => {
             map.getSource('community-areas').setData(data)
@@ -924,7 +924,7 @@ map.on('load', async () => {
         })
         .catch(err => console.error('Failed to load community areas:', err))
 
-    fetch('../data/ca_totals.json')
+    fetch('data/ca_totals.json')
         .then(r => r.json())
         .then(data => {
             Object.assign(caTotals, data)
@@ -940,7 +940,7 @@ map.on('load', async () => {
 
     // Step 3: Fetch all years of road data in parallel
     const roadData = await Promise.all(years.map(year =>
-        fetch(`../data/road_links_${year}_CA.geojson`).then(r => r.json())))
+        fetch(`data/road_links_${year}_CA.geojson`).then(r => r.json())))
 
     // Step 4: In year order, add per-lane change properties (vehicles / lane this year vs. in the
     // road's base year) before passing to MapLibre. The base year is 2019, or the first year the
