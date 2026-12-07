@@ -57,6 +57,7 @@ header {
 }
 
 #controls {
+    position: relative;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -350,6 +351,20 @@ button.submit {
 #headerText a,
 #headerText a:visited {
     color: inherit;
+}
+
+/* Small "Data" source link on the right of the controls bar, level with the dropdowns */
+#dataLink,
+#dataLink:visited {
+    position: absolute;
+    right: 12px;
+    bottom: 16px;
+    font-size: 15px;
+    color: #aaa;
+}
+
+#dataLink:hover {
+    color: white;
 }
 
 /* Credit line under the vehicle definitions link */
