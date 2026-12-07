@@ -1,54 +1,114 @@
+#mainContent {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+#mapWrapper {
+    flex: 1;
+    position: relative;
+}
+
 #map {
-    position: fixed;
-    top: 10%;
+    position: absolute;
+    top: 0;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1001;
 }
 
 body {
     background-color: #000000;
+    margin: 8px;
+    height: calc(100vh - 16px);
+    display: flex;
+    flex-direction: column;
 }
 
 header {
     display: flex;
-    justify-content: space-between;  
-    align-items: right;
-    gap: 20px;
-    color:aliceblue;
-    background-color: #000000; 
-    position: relative;
-    z-index: 1003;
-    /* font-family: 'Courier New', Courier, monospace; */
-}
-
-.hamburger {
-    text-decoration: none;
-    font-size: larger;
-}
-
-#controlPanel {
-    display: none;
-    position: fixed;
-    top: 10%;
-    right: 0;
-    width: 300px;
-    height: 100%;
-    color: white;
-    background: rgb(0, 0, 0);
-    z-index: 1002;
-    padding: 10px;
+    justify-content: center;
     align-items: center;
+    padding: 10px 48px;
+    color: aliceblue;
+    background-color: #000000;
 }
 
-#controlPanel.active {
-    display: block;
+#headerText {
+    text-align: center;
+}
+
+#headerTitle {
+    font-size: 1.6em;
+}
+
+.title-highlight {
+    font-weight: bold;
+    color: white;
+    background-color: #555;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+#headerSubtitle {
+    margin: 6px 0 0 0;
+    font-size: 15px;
+    color: #aaa;
+}
+
+#controls {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 20px;
+    padding: 8px 12px 14px;
+    border-bottom: 1px solid #555;
+    color: white;
+    flex-wrap: wrap;
+}
+
+#chartsSection {
+    width: 360px;
+    flex-shrink: 0;
+    overflow-y: auto;
+    background: #000;
+    color: white;
+    padding: 10px;
+}
+
+#chartsPanelTitle {
+    font-size: 18px;
+    color: white;
+    margin: 0 0 6px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #333;
+    text-align: center;
+}
+
+#forecastSummary,
+#forecastSummaryAbs {
+    text-align: left;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ccc;
+    margin-bottom: 6px;
+}
+
+.stat-num {
+    color: white;
+    background-color: rgba(160, 0, 0, 1);
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 5px;
+}
+
+#chartsRow {
+    margin-top: 8px;
 }
 
 #legend {
-    position: fixed;
-    bottom: 30px;
+    position: absolute;
+    bottom: 20px;
     left: 20px;
     background: rgba(0, 0, 0, 0.7);
     color: white;
@@ -57,10 +117,16 @@ header {
     font-size: 12px;
 }
 
+#legend-title {
+    font-size: 11px;
+    color: #ccc;
+    margin-bottom: 6px;
+}
+
 #legend-gradient {
     width: 200px;
     height: 12px;
-    background: linear-gradient(to right, rgba(69, 127, 221, 1), rgb(255, 0, 0));
+    background: linear-gradient(to right, rgba(60, 60, 60, 1), rgba(200, 0, 0, 1));
     margin-bottom: 4px;
 }
 
@@ -69,19 +135,35 @@ header {
     justify-content: space-between;
 }
 
-#vehicleTypeSelection p {
+/* Label above each dropdown in the controls bar */
+.step-body p {
     margin: 0 0 6px 0;
     font-size: 14px;
 }
 
-#vehicleTypeRow {
+.step {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     gap: 8px;
 }
 
-#vehicleTypeRow select {
-    flex: 1;
+.step-num {
+    display: flex;
+    align-items: flex-end;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+    color: #ccc;
+}
+
+#playRow .step-num {
+    margin-right: -4px;
+}
+
+#playRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
 }
 
 button.submit {
@@ -90,8 +172,20 @@ button.submit {
     cursor: pointer;
 }
 
+#caToggleLabel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    color: #ccc;
+    cursor: pointer;
+}
+
 #yearSelection {
-    margin-top: 15px;
+    width: 100%;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+    margin-top: 10px;
 }
 
 #yearSelection label {
@@ -105,20 +199,171 @@ button.submit {
     cursor: pointer;
 }
 
-#deltaToggleContainer {
-    margin-top: 15px;
-    font-size: 14px;
+.slider-labels {
+    position: relative;
+    height: 16px;
+    margin-top: 2px;
+    margin-left: 8px;
+    margin-right: 8px;
+    font-size: 12px;
+    color: #aaa;
 }
 
-#deltaToggleContainer label {
+.slider-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+/* Titles above the side-panel line chart and pie chart */
+.chart-label {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #aaa;
+    text-align: center;
+}
+
+#chartLegend {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: #aaa;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#pieRow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+}
+
+#pieChart {
+    display: flex;
+}
+
+#pie-tooltip {
+    position: fixed;
+    background: rgba(20, 20, 20, 0.92);
+    color: #eee;
+    font-size: 13px;
+    padding: 5px 8px;
+    border-radius: 4px;
+    pointer-events: none;
+    display: none;
+    white-space: nowrap;
+    z-index: 2000;
+}
+
+#unitSelect {
+    width: auto;
+    min-width: 150px;
+}
+
+
+/* Vehicle definitions link + tooltip (under pie chart) */
+#vehDefsWrapper {
+    position: relative;
+    text-align: center;
+    margin-top: 8px;
+}
+
+#vehDefsLink {
+    font-size: 12px;
+    color: #aaa;
+    text-decoration: underline;
     cursor: pointer;
 }
 
-.slider-labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    color: #aaa;
-    margin-top: 2px;
+#vehDefsLink:hover {
+    color: white;
 }
 
+#vehDefsTooltip {
+    display: none;
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    background: rgba(20, 20, 20, 0.95);
+    border: 1px solid #555;
+    border-radius: 4px;
+    padding: 10px 12px;
+    color: #eee;
+    font-size: 12px;
+    text-align: left;
+    z-index: 2000;
+}
+
+#vehDefsTooltip.open {
+    display: block;
+}
+
+#vehDefsTooltip dl {
+    margin: 0;
+}
+
+#vehDefsTooltip dt {
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+#vehDefsTooltip dt:first-child {
+    margin-top: 0;
+}
+
+#vehDefsTooltip dd {
+    margin: 2px 0 0 16px;
+    color: #ccc;
+}
+
+.veh-swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+#vehDefsClose {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#vehDefsClose:hover {
+    color: white;
+}
+
+/* Header source links: same color as surrounding text */
+#headerText a,
+#headerText a:visited {
+    color: inherit;
+}
+
+/* Credit line under the vehicle definitions link */
+#credits {
+    margin: 10px 0 0 0;
+    font-size: 11px;
+    color: #777;
+    text-align: center;
+}
+
+/* Note at the top of a road popup for roads added after 2019 */
+.popup-note {
+    font-size: 11px;
+    font-style: italic;
+    color: #666;
+    margin-bottom: 4px;
+}

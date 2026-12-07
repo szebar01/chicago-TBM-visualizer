@@ -1,14 +1,16 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset='UTF-8' />
-    <title>Chicago Traffic Forecast </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chicago Traffic Forecast</title>
     <link rel="stylesheet" href="style.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4/dist/maplibre-gl.css" />
     <script type="importmap">
     {
       "imports": {
-        "maplibre-gl": "https://esm.sh/maplibre-gl@4"
+        "maplibre-gl": "https://esm.sh/maplibre-gl@4",
+        "d3": "https://esm.sh/d3@7"
       }
     }
     </script>
@@ -16,59 +18,119 @@
 
   <body>
     <header>
-        <span>Chicago Traffic Model</span>
-        <a href="#menu" class="hamburger">&#9776;</a>
+        <div id="headerText">
+            <span id="headerTitle">Where will <span class="title-highlight">Chicago traffic</span> increase the most over the next 25 years?</span>
+            <p id="headerSubtitle">
+                Chicago is the <a href="https://inrix.com/scorecard-city/?city=Chicago%20IL&index=7" target="_blank" rel="noopener">#1 most congested city in the US</a>, and #3 most congested worldwide.
+                But how is that traffic spread across the city, and what will it look like over the next 25 years?
+                Explore community areas and their forecasted traffic volumes below. 
+                All forecasted daily volumes are in vehicle equivalents and come from the <a href="https://cmap.illinois.gov/data/transportation/modeling/" target="_blank" rel="noopener">Trip-Based Model</a> 
+                maintained by the <a href="https://cmap.illinois.gov/" target="_blank" rel="noopener">Chicago Metropolitan Agency for Planning</a>. 
+                Percentage changes use 2019 as the base year. 
+            </p>
+        </div>
     </header>
 
-    <div id="controlPanel" class="active">  
-        <div id="vehicleTypeSelection">
-            <p>Select a vehicle type to forecast</p>
-            <div id="vehicleTypeRow">
-                <select id="vehicleType">
-                    <option value="@vadt" selected>All Vehicle Types</option>
-                    <option value="@avauv">Single-Occupancy</option>
-                    <option value="@avh3v">High-Occupancy</option> <!--3+ people-->
-                    <option value="@avbqv">B-plate Trucks</option>
-                    <option value="@avlqv">Light Trucks</option>
-                    <option value="@avmqv">Medium Trucks</option>
-                    <option value="@avhqv">Heavy Trucks</option>
+    <div id="controls">
+        <div id="communityAreaSelection" class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+                <p>Select a community area</p>
+                <select id="communitySelect">
+                    <option value="">All Community Areas</option>
                 </select>
-                <button class="submit">Play</button>
             </div>
         </div>
-        <div id="yearSelection">
-            <label for="yearSlider">Year</label>
-            <input type="range" id="yearSlider" min="0" max="5" step="0.01" value="0">
-            <div class="slider-labels">
-                <span>2019</span>
-                <span>2026</span>
-                <span>2030</span>
-                <span>2035</span>
-                <span>2040</span>
-                <span>2050</span>
+        <div id="unitSelectContainer" class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+                <p>Select the unit to display</p>
+                <select id="unitSelect">
+                    <option value="raw">Raw values</option>
+                    <option value="pct" selected>% change from 2019</option>
+                    <option value="abs">Count change from 2019</option>
+                </select>
             </div>
         </div>
-        <div id="deltaToggleContainer">
-            <label>
-                <input type="checkbox" id="deltaToggle">
-                Show change from 2019
+        <div id="playRow">
+            <span class="step-num">3</span>
+            <button class="submit">Go</button>
+            <label id="caToggleLabel">
+                <input type="checkbox" id="caToggle" checked>
+                Show community areas
             </label>
         </div>
-    </div> 
-
-    <div id="map"></div>
-
-    <div id="legend">
-      <div id="legend-gradient"></div>
-      <div id="legend-labels">
-        <span id="legend-min">0</span>
-        <span id="legend-mid" style="display:none">0</span>
-        <span id="legend-max">150,103</span>
-      </div>
     </div>
 
-    <!-- <script src="interactive.js"> </script> -->
+    <div id="mainContent">
+    <div id="mapWrapper">
+        <div id="map"></div>
+        <div id="legend">
+          <!-- Title, gradient and labels are filled in by updateLegend() in app.js -->
+          <div id="legend-title"></div>
+          <div id="legend-gradient"></div>
+          <div id="legend-labels">
+            <span id="legend-min"></span>
+            <span id="legend-mid" style="display:none"></span>
+            <span id="legend-max"></span>
+          </div>
+        </div>
+    </div>
+
+    <div id="chartsSection">
+        <div id="chartsPanelTitle">All Community Areas</div>
+        <div id="forecastSummary"></div>
+        <div id="forecastSummaryAbs"></div>
+        <div id="yearSelection">
+            <label for="yearSlider" id="yearLabel">Forecast Year: 2019</label>
+            <input type="range" id="yearSlider" min="2019" max="2050" step="1" value="2019">
+            <div class="slider-labels">
+                <span style="left:0%;transform:none">2019</span>
+                <span style="left:22.6%">2026</span>
+                <span style="left:35.5%">2030</span>
+                <span style="left:51.6%">2035</span>
+                <span style="left:67.7%">2040</span>
+                <span style="right:0%;transform:none">2050</span>
+            </div>
+        </div>
+        <div id="chartsRow">
+            <div id="summaryChartContainer">
+                <p class="chart-label" id="chartLabel">Total volume by year</p>
+                <div id="summaryChart"></div>
+            </div>
+            <div id="pieChartContainer">
+                <p class="chart-label">Vehicle mix by year</p>
+                <div id="pieRow">
+                    <div id="pieChart"></div>
+                    <div id="chartLegend"></div>
+                </div>
+                <div id="vehDefsWrapper">
+                    <a href="#" id="vehDefsLink">Vehicle definitions</a>
+                    <div id="vehDefsTooltip" role="tooltip">
+                        <button type="button" id="vehDefsClose" aria-label="Close">&times;</button>
+                        <dl>
+                            <dt><span class="veh-swatch" data-vt="@avauv"></span>Single-occupancy vehicles</dt>
+                            <dd>Single-occupancy personal vehicles</dd>
+                            <dt><span class="veh-swatch" data-vt="@avh3v"></span>High-occupancy vehicles</dt>
+                            <dd>High-occupancy personal vehicles (3+ people)</dd>
+                            <dt><span class="veh-swatch" data-vt="@avbqv"></span>B-plate trucks</dt>
+                            <dd>&lt; 8,000lbs, ex. personal trucks, vans and SUVs </dd>
+                            <dt><span class="veh-swatch" data-vt="@avlqv"></span>Light trucks</dt>
+                            <dd>8,000 - 28,000lbs, ex. delivery vans, box trucks </dd>
+                            <dt><span class="veh-swatch" data-vt="@avmqv"></span>Medium trucks</dt>
+                            <dd>28,000 - 64,000lbs, ex. garbage trucks, small concrete mixers</dd>
+                            <dt><span class="veh-swatch" data-vt="@avhqv"></span>Heavy trucks</dt>
+                            <dd> &gt; 64,000lbs, ex. semi-trucks, large concrete mixers</dd>
+                        </dl>
+                    </div>
+                </div>
+                <p id="credits">Made by Sarah Zebar for CAPP 30239, December 2026</p>
+            </div>
+        </div>
+    </div>
+    </div><!-- end mainContent -->
+
     <script type="module" src='app.js'></script>
   </body>
-  
+
 </html>
