@@ -1,6 +1,6 @@
 # Chicago Traffic Forecast
 
-Sarah Zebar
+Made by Sarah Zebar for CAPP 30239 Data Visualization at the University of Chicago. 
 
 ## Description
 

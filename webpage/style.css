@@ -354,8 +354,17 @@ button.submit {
 }
 
 /* Small "Data" source link on the right of the controls bar, level with the dropdowns */
-#dataLink,
-#dataLink:visited {
+.dataLink,
+.dataLink:visited {
+    position: absolute;
+    right: 12px;
+    bottom: 35px;
+    font-size: 15px;
+    color: #aaa;
+}
+
+.gitHubLink,
+.gitHubLink:visited {
     position: absolute;
     right: 12px;
     bottom: 16px;
@@ -363,12 +372,13 @@ button.submit {
     color: #aaa;
 }
 
+
 #dataLink:hover {
     color: white;
 }
 
 /* Credit line under the vehicle definitions link */
-#credits {
+.credits {
     margin: 10px 0 0 0;
     font-size: 11px;
     color: #777;
